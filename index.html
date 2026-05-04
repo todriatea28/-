@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>აივ ინფექცია - საგანმანათლებლო რესურსი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1a5276;
+      --primary-light: #2980b9;
+      --secondary: #27ae60;
+      --accent: #e74c3c;
+      --dark: #2c3e50;
+      --light: #ecf0f1;
+      --white: #ffffff;
+      --gradient-start: #667eea;
+      --gradient-end: #764ba2;
+      --shadow: 0 4px 6px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background: #f8fafc;
+      color: var(--dark);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    /* Progress bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 4px;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding: 0.8rem 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, rgba(26,82,118,0.9), rgba(102,126,234,0.8)), url('hiv-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: white;
+      color: var(--primary);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      color: white;
+      font-size: 1.5rem;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .section-header .subtitle {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+    }
+    .section-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin: 0 auto 1rem;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+      border-left: 4px solid var(--primary-light);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .card ul {
+      padding-left: 1.2rem;
+    }
+    .card li {
+      margin-bottom: 0.4rem;
+    }
+    .card-icon {
+      color: var(--primary-light);
+      font-size: 1.3rem;
+    }
+
+    /* Info boxes */
+    .info-box {
+      background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      border-left: 5px solid var(--primary);
+    }
+    .info-box.warning {
+      background: linear-gradient(135deg, #fff3e0, #fce4ec);
+      border-left-color: var(--accent);
+    }
+    .info-box.success {
+      background: linear-gradient(135deg, #e8f5e9, #e0f7fa);
+      border-left-color: var(--secondary);
+    }
+    .info-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .info-box.warning h4 { color: var(--accent); }
+    .info-box.success h4 { color: var(--secondary); }
+
+    /* Table styling */
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th {
+      background: var(--primary);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    tr:hover td {
+      background: #f8f9fa;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+      border-radius: 3px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 1rem 0 2rem 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.85rem;
+      top: 1.3rem;
+      width: 12px;
+      height: 12px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .timeline-item h4 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Image sections */
+    .img-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin: 2.5rem 0;
+    }
+    .img-section img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s;
+    }
+    .img-section img:hover {
+      transform: scale(1.02);
+    }
+    .img-full {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      margin: 2.5rem 0;
+      transition: transform 0.3s;
+    }
+    .img-full:hover {
+      transform: scale(1.01);
+    }
+    /* Image with caption */
+    .img-caption {
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-top: -1.5rem;
+      margin-bottom: 1rem;
+    }
+    .img-section.reverse {
+      direction: rtl;
+    }
+    .img-section.reverse > * {
+      direction: ltr;
+    }
+    @media (max-width: 768px) {
+      .img-section, .img-section.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+      .img-section.reverse > * {
+        direction: ltr;
+      }
+      .nav-links { display: none; }
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .stat-card:hover {
+      transform: scale(1.03);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+    }
+
+    /* Flashcards */
+    .flashcards-section {
+      background: linear-gradient(135deg, #f5f7fa, #e4e8ec);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+    }
+    .flashcard-container {
+      perspective: 1000px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      min-height: 280px;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    .flashcard-back {
+      background: white;
+      color: var(--dark);
+      transform: rotateY(180deg);
+      border: 2px solid var(--primary-light);
+    }
+    .flashcard-front h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .flashcard-back p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .flashcard-hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 1rem;
+    }
+    .flashcard-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .flashcard-btn {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+    .flashcard-btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+    .flashcard-btn.secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .flashcard-btn:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow);
+    }
+    .flashcard-counter {
+      text-align: center;
+      margin-top: 1rem;
+      color: #7f8c8d;
+      font-weight: 500;
+    }
+
+    /* Scroll to Top Button */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 998;
+    }
+    .scroll-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .scroll-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Accordion */
+    .accordion {
+      margin: 1rem 0;
+    }
+    .accordion-item {
+      background: white;
+      border-radius: var(--radius);
+      margin-bottom: 0.8rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--primary);
+      transition: background 0.3s;
+    }
+    .accordion-header:hover {
+      background: #f8f9fa;
+    }
+    .accordion-header i {
+      transition: transform 0.3s;
+    }
+    .accordion-item.open .accordion-header i {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.5rem;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 2000px;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    footer p {
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    /* Quick nav pills */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .quick-nav a {
+      padding: 0.5rem 1rem;
+      background: white;
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Key points box */
+    .key-points {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin: 2rem 0;
+    }
+    .key-points h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .key-points ul {
+      list-style: none;
+      padding: 0;
+    }
+    .key-points li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .key-points li::before {
+      content: '\2713';
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    /* Highlight text */
+    .highlight {
+      background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2rem; }
+      .hero-content p { font-size: 1rem; }
+      section { padding: 2rem 1rem; }
+      .section-header h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">
+      <i class="fas fa-dna"></i>
+      <span>აივ ინფექცია</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#shesaxeb" class="nav-link">შესახებ</a></li>
+      <li><a href="#gza" class="nav-link">გადაცემა</a></li>
+      <li><a href="#simptomebi" class="nav-link">სიმპტომები</a></li>
+      <li><a href="#diagnozi" class="nav-link">დიაგნოზი</a></li>
+      <li><a href="#mkurnaloba" class="nav-link">მკურნალობა</a></li>
+      <li><a href="#gartulebebi" class="nav-link">გართულებები</a></li>
+      <li><a href="#profilaktika" class="nav-link">პროფილაქტიკა</a></li>
+      <li><a href="#flashcards" class="nav-link">ფლეშქარდები</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1><i class="fas fa-dna"></i> აივ ინფექცია</h1>
+      <p>ბავშვებო bmj სტატიის შემოკლებული ვერსია არის იქნებ გამოგადგეთ...ყურადღება გაამახვილეთო ლექტორმა გვითხრა, პრევენციაზე, დიაგნსოტიკაზე-კერძოდ ფანჯრის პერიოდზე, მკურნალობაზე, გადაცემის გზებზე და სტადიებზე-რადგან ეს გვეხმარება წინასწარ განვსაზღვროთ რომელი დაავადების რისკი არსებობს, ციტომეგალოვირუსი ნაკლები 50-ზე პნეუმოცისტური პნეუმონია ნაკლები 200 და ტოქსოპლაზმა ნაკლები 100  </p>
+      <a href="#shesaxeb" class="hero-btn">დაიწყეთ სწავლა <i class="fas fa-arrow-down"></i></a>
+    </div>
+    <div class="scroll-down"><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <!-- Quick Navigation Pills -->
+  <section>
+    <div class="quick-nav">
+      <a href="#shesaxeb"><i class="fas fa-virus"></i> რა არის აივ?</a>
+      <a href="#gza"><i class="fas fa-exchange-alt"></i> გადაცემის გზები</a>
+      <a href="#simptomebi"><i class="fas fa-thermometer-half"></i> სიმპტომები</a>
+      <a href="#diagnozi"><i class="fas fa-vial"></i> დიაგნოსტიკა</a>
+      <a href="#mkurnaloba"><i class="fas fa-pills"></i> მკურნალობა</a>
+      <a href="#gartulebebi"><i class="fas fa-exclamation-triangle"></i> გართულებები</a>
+      <a href="#profilaktika"><i class="fas fa-shield-alt"></i> პროფილაქტიკა</a>
+      <a href="#prognozi"><i class="fas fa-chart-line"></i> პროგნოზი</a>
+    </div>
+  </section>
+
+  <!-- What is HIV -->
+  <section id="shesaxeb">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-virus"></i></div>
+      <h2>რა არის აივ ინფექცია?</h2>
+      <p class="subtitle">შიდსის გამომწვევი ვირუსის ბუნება და მახასიათებლები</p>
+    </div>
+
+    <div class="img-section">
+      <div>
+        <p>ადამიანის იმუნოდეფიციტის ვირუსი (აივ, HIV) არის <span class="highlight">რეტროვირუსი</span>, რომელიც ანგრევს იმუნურ სისტემას, კერძოდ <strong>CD4 T-ლიმფოციტებს</strong>. ვირუსი არ აქვს დამოუკიდებელ რეპლიკაციულ შესაძლებლობას და საჭიროებს მასპინძელი უჯრედის გენეტიკურ აპარატს.</p>
+        <br>
+        <p>აივ ჩვეულებრივ მოიხსენიება ორ ტიპად: <strong>HIV-1</strong> (გავრცელებული მთელს მსოფლიოში) და <strong>HIV-2</strong> (უფრო იშვიათი, ძირითადად დასავლეთ აფრიკაში). შიდსი (AIDS) არის დაავადების ბოლო სტადია, რომელიც განსაზღვრება CD4 უჯრედების რაოდენობის მკვეთრი შემცირებით და ოპორტუნისტული ინფექციებით.</p>
+        <br>
+        <div class="info-box">
+          <h4><i class="fas fa-lightbulb"></i> საინტერესო ფაქტი</h4>
+          <p>აივ-1-ის წარმოშობა დაკავშირებულია შიმპანზეებში მცხოვრებ SIV ვირუსთან (Simian Immunodeficiency Virus). ვირუსი ადამიანში დაახლოებით XX საუკუნის დასაწყისში გადმოვიდა.</p>
+        </div>
+      </div>
+      <img src="hiv-hero.jpg" alt="აივ ვირუსის ილუსტრაცია">
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">36.7M</div>
+        <div class="stat-label">აივ-ით ინფიცირებული ადამიანი მსოფლიოში</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">~10 წელი</div>
+        <div class="stat-label">ინფექციიდან შიდსის განვითარებამდე (უმკურნალობ)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2 ტიპი</div>
+        <div class="stat-label">აივ ვირუსის (HIV-1 და HIV-2)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">200</div>
+        <div class="stat-label">CD4 უჯრედი/მკლ - შიდსის ზღვარი</div>
+      </div>
+    </div>
+
+    <img src="hiv-structure.jpg" alt="აივ ვირუსის სტრუქტურა" class="img-full">
+
+    <div class="info-box">
+      <h4><i class="fas fa-microscope"></i> აივ ვირუსის სტრუქტურა</h4>
+      <p>აივ ვირუსი შედგება <strong>ვირუსული ენველოპისგან</strong> (ლიპიდური გარსი), რომელზეც მდებარეობს <strong>gp120 გლიკოპროტეინული შტოხაზები</strong> - ეს არის რეცეპტორი, რომელიც იკავშირება CD4 მოლეკულას მასპინძელი უჯრედის ზედაპირზე. შიდა ნაწილშია <strong>კაფსიდი</strong> (ბირთვული გარსი), <strong>RNA გენომი</strong> და <strong>უკუ-ტრანსკრიპტაზა</strong> - ფერმენტი, რომელიც RNA-ს DNA-ში აქცევს.</p>
+    </div>
+  </section>
+
+  <!-- Transmission -->
+  <section id="gza" style="background: white; padding: 4rem 2rem;">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-exchange-alt"></i></div>
+      <h2>გადაცემის გზები</h2>
+      <p class="subtitle">როგორ ვრცელდება აივ ვირუსი</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fas fa-venus-mars card-icon"></i> სქესობრივი გზით</h3>
+        <p>ყველაზე ხშირი გადაცემის გზა. რისკი დამოკიდებულია:</p>
+        <ul>
+          <li>სქესობრივი აქტის ტიპზე (რექტალური &gt; ვაგინალური &gt; ორალური)</li>
+          <li>კონდომის გამოყენებაზე</li>
+          <li>პარტნიორის ვირუსულ დატვირთვაზე</li>
+          <li>გენიტალურ წყლულებზე/დაზიანებებზე</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-syringe card-icon"></i> სისხლის გზით</h3>
+        <ul>
+          <li>ინტრავენური ნარკოტიკების მოხმარება (საერთო ნემსის გამოყენება)</li>
+          <li>ტრანსფუზია არაგამოცდილი სისხლით</li>
+          <li>ორგანოების ტრანსპლანტაცია</li>
+          <li>სამედიცინო პერსონალის პროფესიული ექსპოზიცია</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-baby card-icon"></i> დედიდან შვილზე</h3>
+        <ul>
+          <li>ორსულობისას (დაუცველი)</li>
+          <li>მშობიარობისას</li>
+          <li>ლაქტაციისას (ძუძუთი კვება)</li>
+        </ul>
+        <div class="info-box success" style="margin-top:1rem;">
+          <h4>კარგი ამბავი!</h4>
+          <p>ანტირეტროვირუსული თერაპიით ტრანსმისიის რისკი 30%-დან 1%-მდე მცირდება.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-times-circle card-icon"></i> როგორ არ ვრცელდება</h3>
+        <ul>
+          <li>ჩახუტება, ხელის ჩამორთმევა</li>
+          <li>კოღოების ნაკვეთი</li>
+          <li>საერთო საჭმელი, ჭურჭელი</li>
+          <li>ტუალეტის გამოყენება</li>
+          <li>ცრემლი, ცხვირის სეკრეტი, ნერწოვანა</li>
+        </ul>
+      </div>
+    </div>
+
+    <img src="Gemini_Generated_Image_uk70ufuk70ufuk70.png" alt="CD4 T-ლიმფოციტები და იმუნური სისტემა" class="img-full">
+
+    <div class="info-box">
+      <h4><i class="fas fa-shield-virus"></i> CD4 T-ლიმფოციტები - იმუნური სისტემის მთავარი მცველი</h4>
+      <p>CD4 T-ლიმფოციტები (" helper T cells ") არიან იმუნური სისტემის ორკესტრატორი. ისინი კოორდინირებენ იმუნურ პასუხს პათოგენებზე. აივ ვირუსი კონკრეტულად ამ უჯრედებს იერიშითვე იწყებს, რითაც იმუნური სისტემა თანდათან "უყუჩდება" და ორგანიზმი ვერ ებრძვის ინფექციებს.</p>
+    </div>
+  </section>
+
+  <!-- Symptoms and Stages -->
+  <section id="simptomebi">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-thermometer-half"></i></div>
+      <h2>სიმპტომები და სტადიები</h2>
+      <p class="subtitle">აივ ინფექციის კლინიკური მიმდინარეობა</p>
+    </div>
+
+    <div class="img-section reverse">
+      <img src="hiv-stages.jpg" alt="აივ ინფექციის სტადიები">
+      <div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>1. მწვავე ინფექცია (სეროკონვერსია)</h4>
+            <p>ინფიცირებიდან 2-4 კვირის შემდეგ. სიმპტომები: ცხელება, ფარინგიტი, გენერალიზებული ლიმფადენოპათია, ეგზანტემა, თავის ტკივილი, მიალგია, ჰეპატოსპლენომეგალია. ხანგრძლივობა: 2-3 კვირა. ამ ეტაპზე ვირუსული დატვირთვა ძალიან მაღალია, CD4 ეცემა.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2. კლინიკური ლატენტურობა (ქრონიკული ინფექცია)</h4>
+            <p>გრძელი, უმეტესად უსიმპტომო პერიოდი. ვირუსი აქტიურად რეპლიცირდება, მაგრამ CD4 უჯრედების რაოდენობა ნელა მცირდება. ხანგრძლივობა: რამდენიმე წელი (ზოგჯერ 10+ წელი).</p>
+          </div>
+          <div class="timeline-item">
+            <h4>3. შიდსი (AIDS)</h4>
+            <p>CD4 &lt; 200 უჯრედი/მკლ ან შიდსის განმსაზღვრელი დაავადება. ოპორტუნისტული ინფექციები: პნევმოცისტური პნევმონია, ტუბერკულოზი, კანდიდოზი, ტოქსოპლაზმოზი, მიკობაქტერია ავიუმის კომპლექსური ინფექცია და სხვა.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box warning" style="margin-top:2rem;">
+      <h4><i class="fas fa-exclamation-circle"></i> მნიშვნელოვანია!</h4>
+      <p>პაციენტთა 50%-ს მწვავე სეროკონვერსიის დროს ვირუსული ავადმყოფობა გავს ინფექციურ მონონუკლეოზს. სასწრაფოდ უნდა დაიწყოს ანტირეტროვირუსული თერაპია, ვირუსის ლატენტურ რეზერვუართან ერთად!</p>
+    </div>
+  </section>
+
+  <!-- Diagnosis -->
+  <section id="diagnozi" style="background: white; padding: 4rem 2rem;">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-vial"></i></div>
+      <h2>დიაგნოსტიკა და ტესტირება</h2>
+      <p class="subtitle">როგორ ავამოცნოთ აივ ინფექცია</p>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-item open">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-check-circle"></i> IV თაობის კომბინირებული ტესტი (p24 ანტიგენი + ანტისხეული)</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-body">
+          <p>ეს არის ოქროს სტანდარტი. p24 ანტიგენი გამოვლინდება ინფიცირებიდან 2-3 კვირის შემდეგ, ხოლო ანტისხეულები - 3-8 კვირის შემდეგ. ტესტი ერთდროულად ამოწმებს ორივე მარკერს.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-tint"></i> ვირუსული დატვირთვა (HIV RNA)</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-body">
+          <p>პირდაპირი ტესტი, რომელიც ამოწმებს ვირუსის RNA-ს სისხლში. გამოიყენება მწვავე ინფექციის დროს, როდესაც ანტისხეულები ჯერ არ არის. მგრძნობელობა ~5000 ასლი/მლ.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-microscope"></i> CD4 უჯრედების რაოდენობა</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-body">
+          <p>იმუნური სტატუსის შეფასებისთვის. შიდსის დიაგნოზი: CD4 &lt; 200 უჯრედი/მკლ. ნორმა: 500-1400 უჯრედი/მკლ. გამოიყენება დაავადების სტადიის დასადგენად და მკურნალობის მონიტორინგისთვის.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span><i class="fas fa-dna"></i> გენოტიპიზაცია და რეზისტენტობის ტესტი</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="accordion-body">
+          <p>მკურნალობის დაწყებამდე ყველა პაციენტს უნდა ჩაუტარდეს გენოტიპიზაცია (HLA-B*5701 ტესტი აბაკავირის მიმართ მომეტებული მგრძნობელობის დასადგენად). რეზისტენტობის ტესტირება საჭიროა მკურნალობის წარუმატებლობის დროს.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:2rem;">
+      <h4><i class="fas fa-info-circle"></i> ტესტირების რეკომენდაციები</h4>
+      <ul style="margin-top:0.5rem; padding-left:1.2rem;">
+        <li>ყველა 13-64 წლის ადამიანს უნდა ჩაუტარდეს ერთჯერადი სკრინინგი</li>
+        <li>მაღალი რისკის ჯგუფებს - წელიწადში ერთხელ</li>
+        <li>ორსულ ქალებს - აუცილებლად</li>
+        <li>ექსპოზიციის შემდეგ - 4 კვირაში (IV თაობის ტესტით) ან 6 თვეში (III თაობის ტესტით)</li>
+      </ul>
+    </div>
+
+    <img src="hiv-testing.jpg" alt="აივ ტესტირება ლაბორატორიაში" class="img-full">
+  </section>
+
+  <!-- Treatment -->
+  <section id="mkurnaloba">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-pills"></i></div>
+      <h2>მკურნალობა - ანტირეტროვირუსული თერაპია</h2>
+      <p class="subtitle">ART - ანტირეტროვირუსული მკურნალობის თანამედროვე მიდგომები</p>
+    </div>
+
+    <div class="img-section">
+      <div>
+        <div class="key-points">
+          <h3><i class="fas fa-bullseye"></i> ART-ის მიზნები</h3>
+          <ul>
+            <li>ცხოვრების ხარისხის გაუმჯობესება</li>
+            <li>აივ-თან დაკავშირებული ავადობისა და სიკვდილობის შემცირება</li>
+            <li>ვირუსული დატვირთვის მაქსიმალური შემცირება</li>
+            <li>იმუნური ფუნქციის აღდგენა და დაცვა</li>
+            <li>აივ ტრანსმისიის პრევენცია</li>
+          </ul>
+        </div>
+        <div class="info-box success">
+          <h4>START კვლევის შედეგები</h4>
+          <p>სერიოზული დაავადებების განვითარების ან სიკვდილის რისკი <strong>53%-ით შემცირდა</strong> იმ პაციენტებში, რომელთაც მკურნალობა დაუყოვნებლივ დაიწყეს. ამიტომ <strong>ანტირეტროვირუსული თერაპია რეკომენდებულია ყველა აივ-ით ინფიცირებულში, CD4-ის რაოდენობის მიუხედავად!</strong></p>
+        </div>
+      </div>
+      <img src="hiv-treatment.jpg" alt="აივ მკურნალობა">
+    </div>
+
+    <h3 style="color: var(--primary); margin: 2rem 0 1rem;"><i class="fas fa-flask"></i> ანტირეტროვირუსული მედიკამენტების კლასები</h3>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>კლასი</th>
+            <th>აბრევიატურა</th>
+            <th>მოქმედების მექანიზმი</th>
+            <th>მაგალითები</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ნუკლეოზიდური უკუ-ტრანსკრიპტაზას ინჰიბიტორები</td>
+            <td>NRTI</td>
+            <td>უკუ-ტრანსკრიპტაზის ინჰიბირება</td>
+            <td>აბაკავირი, ლამივუდინი, ტენოფოვირი, ემტრიციტაბინი</td>
+          </tr>
+          <tr>
+            <td>არა-ნუკლეოზიდური უკუ-ტრანსკრიპტაზას ინჰიბიტორები</td>
+            <td>NNRTI</td>
+            <td>უკუ-ტრანსკრიპტაზის ალოსტერული ინჰიბირება</td>
+            <td>ეფავირენზი, რილპივირინი</td>
+          </tr>
+          <tr>
+            <td>პროტეაზას ინჰიბიტორები</td>
+            <td>PI</td>
+            <td>ვირუსის კონტაგიოზური ნაყოფის მომწიფების ინჰიბირება</td>
+            <td>დარუნავირი, ატაზანავირი</td>
+          </tr>
+          <tr>
+            <td>ინტეგრაზას ინჰიბიტორები</td>
+            <td>INSTI</td>
+            <td>აივ დნმ-ის ბირთვში ინტეგრირების ბლოკირება</td>
+            <td>დოლუტეგრავირი, რალტეგრავირი, ელვიტეგრავირი</td>
+          </tr>
+          <tr>
+            <td>ფარმაკოკინეტიკური გამაძლიერებლები</td>
+            <td>-</td>
+            <td>სხვა მედიკამენტების ეფექტურობის გაზრდა</td>
+            <td>კობიცისტატი, რიტონავირი</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: var(--primary); margin: 2rem 0 1rem;"><i class="fas fa-clipboard-list"></i> პირველი რიგის რეჟიმები</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h3>INSTI-ზე დაფუძნებული (პირველი არჩევანი)</h3>
+        <ul>
+          <li>დოლუტეგრავირი + აბაკავირი/ლამივუდინი ან ემტრიციტაბინი</li>
+          <li>დოლუტეგრავირი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+          <li>ელვიტეგრავირი + კობიცისტატი + ტენოფოვირი + ემტრიციტაბინი</li>
+          <li>რალტეგრავირი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>PI-ზე დაფუძნებული (ალტერნატივა)</h3>
+        <ul>
+          <li>დარუნავირი + რიტონავირი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+          <li>ატაზანავირი + კობიცისტატი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+          <li>ატაზანავირი + რიტონავირი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>NNRTI-ზე დაფუძნებული (მეორე არჩევანი)</h3>
+        <ul>
+          <li>ეფავირენზი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი</li>
+          <li>რილპივირინი + ტენოფოვირი + ლამივუდინი/ემტრიციტაბინი (CD4&gt;200, ვირუსული დატვირთვა &lt;100,000)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box warning" style="margin-top:2rem;">
+      <h4><i class="fas fa-user-md"></i> რეჟიმის შერჩევის ფაქტორები</h4>
+      <ul style="margin-top:0.5rem; padding-left:1.2rem;">
+        <li>ვიროლოგიური ეფექტურობა და ტოქსიურობა</li>
+        <li>ტაბლეტების რაოდენობა და დოზირების სიხშირე</li>
+        <li>წამალთშორისი ურთიერთქმედება</li>
+        <li>რეზისტენტობის ტესტის შედეგები</li>
+        <li>თანმხლები დაავადებები</li>
+        <li>ორსულობა (ეფავირენზის თავიდან არიდება)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Opportunistic Infections & Complications -->
+  <section id="gartulebebi" style="background: white; padding: 4rem 2rem;">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h2>გართულებები და ოპორტუნისტული ინფექციები</h2>
+      <p class="subtitle">აივ-ის თანმხლები დაავადებები და მათი მართვა</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fas fa-lungs card-icon"></i> პნევმოცისტური პნევმონია</h3>
+        <p>CD4 &lt; 200-ს დროს. <strong>პროფილაქტიკა:</strong> ტრიმეთოფრიმ/სულფამეთოქსაზოლი (160/800 მგ დღეში). ალტერნატივა: დაპსონი ან ატოვაქვინი.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-skull-crossbones card-icon"></i> ტუბერკულოზი</h3>
+        <p>აივ-ით ინფიცირებულთა უმეტესობას ტუბერკულოზის რისკი აქვს. ანტირეტროვირუსული თერაპია ამცირებს ტუბერკულოზით ინფიცირების რისკს. ყურადღება: იმუნური რეკონსტიტუციის ანთებითი სინდრომი!</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-brain card-icon"></i> ტოქსოპლაზმოზი</h3>
+        <p>CD4 &lt; 100-ს და IgG დადებითი პაციენტებში. <strong>პროფილაქტიკა:</strong> ტრიმეთოფრიმ/სულფამეთოქსაზოლი. რჩევა: უმი ხორცისგან თავის არიდება, ხელის დაბანა.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-disease card-icon"></i> მიკობაქტერია ავიუმის კომპლექსური</h3>
+        <p>CD4 &lt; 50-ს დროს. <strong>პროფილაქტიკა:</strong> აზითრომიცინი 1200 მგ კვირაში ან კლარითრომიცინი 500 მგ დღეში.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-heart card-icon"></i> გულ-სისხლძარღვთა დაავადებები</h3>
+        <p>აივ-ით ინფიცირებულ პაციენტებს აქვთ მიოკარდიუმის ინფარქტის დაახლოებით 2-ჯერ მეტი რისკი. მიზეზი: ქრონიკული ანთება და ზოგიერთი ანტირეტროვირუსული მედიკამენტის ლიპიდური ეფექტები.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-bone card-icon"></i> ძვლის დაავადებები</h3>
+        <p>აივ-ით ინფიცირებულ ადამიანებს ოსტეოპოროზის განვითარების 4-ჯერ მეტი რისკი აქვთ. D ვიტამინის დონე ხშირად დაბალია. ტენოფოვირ დიზოპროქსილ ფუმარატი აუარესებს ძვლის მინერალურ სიმკვრივეს.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-kidney card-icon"></i> თირკმლის დაავადებები</h3>
+        <p>ბოლო სტადიის რენული დაავადებები 3-ჯერ მეტად ვითარდება. აივ-თან ასოცირებული ნეფროპათია ყველაზე ხშირი მიზეზია. ალტერნატივა: ტენოფოვირ ალაფენამიდი ან აბაკავირი.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-virus card-icon"></i> ჰეპატიტის კო-ინფექცია</h3>
+        <p>B და C ჰეპატიტის ხშირი კო-ინფექცია. ღვიძლის ფუნქციის მონიტორინგი საჭიროა. B ჰეპატიტის აქტივაციის დროს - მკურნალობა ART-ის შემადგენლობაში.</p>
+      </div>
+    </div>
+
+    <img src="hiv-oi.jpg" alt="ოპორტუნისტული ინფექციები აივ/შიდსის დროს" class="img-full">
+
+    <div class="info-box warning">
+      <h4><i class="fas fa-exclamation-circle"></i> ოპორტუნისტული ინფექციების მართვა</h4>
+      <p>ოპორტუნისტული ინფექციები არიან ინფექციები, რომლებიც იყენებენ "შანსს" და ვითარდებიან იმუნოდეფიციტის ფონზე. ესენი არიან დაავადებები, რომლებიც ნორმალური იმუნიტეტის მქონე ადამიანებში არ ვითარდება ან მსუბუქად მიმდინარეობს. <strong>ანტირეტროვირუსული თერაპიის დაწყება და CD4 უჯრედების აღდგენა არის ყველაზე ეფექტური პროფილაქტიკური ღონისძიება!</strong></p>
+    </div>
+  </section>
+
+  <!-- Prevention -->
+  <section id="profilaktika">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-shield-alt"></i></div>
+      <h2>პრევენცია და პროფილაქტიკა</h2>
+      <p class="subtitle">როგორ დავიცვათ თავი და სხვები</p>
+    </div>
+
+    <div class="img-section reverse">
+      <img src="hiv-prevention.jpg" alt="პრევენციის მეთოდები">
+      <div>
+        <div class="accordion">
+          <div class="accordion-item open">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-user-shield"></i> პრექსპოზიციური პროფილაქტიკა (PrEP)</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+              <p>აივ-უარყოფით პირებში მაღალი რისკის შემთხვევაში - ტენოფოვირ/ემტრიციტაბინის ყოველდღიური მიღება. რედუცირებს ტრანსმისიის რისკს 90%-ზე მეტით.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-first-aid"></i> ექსპოზიციის შემდგომი პროფილაქტიკა (PEP)</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+              <p>ექსპოზიციის შემდეგ 72 საათის განმავლობაში 3 ანტირეტროვირუსული მედიკამენტის მიღება 4 კვირის განმავლობაში. რისკი მინიმუმამდე მცირდება.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-cut"></i> მამაკაცის ხოლო წინადადება (ცირკუმციზია)</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+              <p>თავისუფალი ვაქცინა მამაკაცებში აივ ტრანსმისიის რისკის 50-60%-ით შესამცირებლად.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <span><i class="fas fa-condom"></i> ბარიერული მეთოდები</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-body">
+              <p>კონდომის სწორად გამოყენება ეფექტურად ამცირებს სქესობრივი გზით ტრანსმისიის რისკს. ასევე საჭიროა ზიანის შემამცირებელი პროგრამები ინტრავენური ნარკოტიკების მომხმარებლებისთვის.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-points" style="margin-top:2rem;">
+      <h3><i class="fas fa-syringe"></i> იმუნიზაციები აივ-ით ინფიცირებულებში</h3>
+      <ul>
+        <li>გრიპის ვაქცინა - ყოველწლიურად</li>
+        <li>B ჰეპატიტის ვაქცინა - ყველა პაციენტს (თუ არ აქვს იმუნიტეტი)</li>
+        <li>A ჰეპატიტის ვაქცინა - რუტინულად</li>
+        <li>პნევმოკოკური ვაქცინა - განიხილება</li>
+        <li>ტეტანუსი - 10 წელიწადში ერთხელ</li>
+        <li>ცოცხალი ვაქცინების თავიდან არიდება CD4 &lt; 200-ს დროს</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Monitoring -->
+  <section style="background: white; padding: 4rem 2rem;">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+      <h2>მონიტორინგი და შემდგომი მეთვალყურეობა</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fas fa-vial card-icon"></i> ვირუსოლოგიური მონიტორინგი</h3>
+        <ul>
+          <li>აივ რნმ-ის დადგენა მკურნალობის დაწყებამდე</li>
+          <li>მკურნალობის დაწყებიდან 2-8 კვირას</li>
+          <li>ყოველ 3-4 თვეს პირველი 2 წლის განმავლობაში</li>
+          <li>ყოველ 6 თვეს შემდეგ (სუპრესირებული ვირუსული დატვირთვისას)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-microscope card-icon"></i> იმუნოლოგიური მონიტორინგი</h3>
+        <ul>
+          <li>CD4 უჯრედების რაოდენობა მკურნალობის დაწყებამდე</li>
+          <li>ყოველ 3 თვეს პირველ 2 წელს</li>
+          <li>შემდეგ ყოველ 6-12 თვეს</li>
+          <li>CD4 &gt; 500-ს დროს მონიტორინგი არჩევითია</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-clipboard-check card-icon"></i> ცხოვრების სტილი და კვება</h3>
+        <ul>
+          <li>ჯანსაღი, დაბალანსებული დიეტა</li>
+          <li>ალკოჰოლის საშუალო რაოდენობით მოხმარება</li>
+          <li>მულტივიტამინები (A, B6, B12, C, D, E, ფოლის მჟავა)</li>
+          <li>მოწევის, ნარკოტიკების მოხმარების შეწყვეტა</li>
+          <li>უსაფრთხო სქესობრივი კავშირი (კონდომი)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prognosis -->
+  <section id="prognozi">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-heartbeat"></i></div>
+      <h2>პროგნოზი</h2>
+      <p class="subtitle">აივ ინფექცია დღეს - ქრონიკული, მართვადი დაავადება</p>
+    </div>
+
+    <div class="info-box success">
+      <h4><i class="fas fa-smile"></i> ოპტიმისტური პროგნოზი</h4>
+      <p>ანტირეტროვირუსული თერაპიის თანამედროვე ერაში, აივ-ით ინფიცირებული პაციენტების უმეტესობას შეუძლია ნორმალური ცხოვრება. თერაპია ამცირებს ვირუსულ დატვირთვას ლაბორატორიულად არა-გამოვლინებად დონემდე, აღადგენს იმუნურ ფუნქციას და ამცირებს ტრანსმისიის რისკს.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">~80+</div>
+        <div class="stat-label">წელი ცხოვრების ხანგრძლივობა (თანამედროვე ART-ით)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">U=U</div>
+        <div class="stat-label">Undetectable = Untransmittable (არაგამოვლენადი = არაგადამდები)</div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:2rem;">
+      <h4><i class="fas fa-exclamation-triangle"></i> ექიმის მითითებების დაცვა - საკვანძო მნიშვნელობის</h4>
+      <p>წამლის მიმართ რეზისტენტობის განვითარების ყველაზე ხშირი მიზეზია <strong>მკურნალობის რეჟიმის დარღვევა</strong>. ამიტომ პაციენტებს უნდა ეხსომებოდეთ: მკურნალობა ცხოვრების ბოლომდეა, მედიკამენტები უნდა მიიღონ ზუსტად დანიშნულ დროს და არავითარ შემთხვევაში არ შეწყვიტონ თავად.</p>
+    </div>
+  </section>
+
+  <!-- Flashcards -->
+  <section id="flashcards" class="flashcards-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-clone"></i></div>
+      <h2>ფლეშქარდები - თვითშემოწმება</h2>
+      <p class="subtitle">დააჭირეთ ბარათს პასუხის სანახავად</p>
+    </div>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-face flashcard-front">
+          <h3 id="fc-question">რა არის აივ ვირუსი?</h3>
+          <p class="flashcard-hint">დააჭირეთ პასუხის სანახავად</p>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <p id="fc-answer">ადამიანის იმუნოდეფიციტის ვირუსი (HIV) არის რეტროვირუსი, რომელიც ანგრევს იმუნურ სისტემას, კერძოდ CD4 T-ლიმფოციტებს. ის არ აქვს დამოუკიდებელ რეპლიკაციულ შესაძლებლობას და საჭიროებს მასპინძელი უჯრედის გენეტიკურ აპარატს.</p>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button class="flashcard-btn secondary" onclick="prevCard()"><i class="fas fa-arrow-left"></i> წინა</button>
+        <button class="flashcard-btn primary" onclick="flipCard()"><i class="fas fa-sync-alt"></i> გადაბრუნება</button>
+        <button class="flashcard-btn secondary" onclick="nextCard()">შემდეგი <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="flashcard-counter" id="fc-counter">1 / 15</div>
+    </div>
+  </section>
+
+  <!-- Key Summary -->
+  <section>
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-star"></i></div>
+      <h2>გასათვალისწინებელი ძირითადი ფაქტები</h2>
+    </div>
+    <div class="key-points">
+      <ul>
+        <li>აივ არის რეტროვირუსი, რომელიც ანგრევს CD4 T-ლიმფოციტებს</li>
+        <li>გადაცემა: სქესობრივი, სისხლის, დედიდან შვილზე</li>
+        <li>არ ვრცელდება: ჩახუტება, კოღო, საერთო საჭმელი</li>
+        <li>დიაგნოზი: IV თაობის კომბინირებული ტესტი (p24 + ანტისხეული)</li>
+        <li>შიდსი: CD4 &lt; 200 ან შიდსის განმსაზღვრელი დაავადება</li>
+        <li>მკურნალობა: ანტირეტროვირუსული თერაპია ყველა პაციენტში, CD4-ის მიუხედავად</li>
+        <li>ART-ის მიზანი: ვირუსული დატვირთვის სუპრესია, იმუნიტეტის აღდგენა, ტრანსმისიის პრევენცია</li>
+        <li>პირველი რიგის რეჟიმი: 2 NRTI + INSTI (დოლუტეგრავირი/რალტეგრავირი)</li>
+        <li>PrEP: ტენოფოვირ/ემტრიციტაბინი მაღალი რისკის პირებში</li>
+        <li>PEP: 72 საათის განმავლობაში ექსპოზიციის შემდეგ</li>
+        <li>U=U: არაგამოვლენადი ვირუსული დატვირთვა = არაგადამდები</li>
+        <li>პაციენტის განათლება და მკურნალობის რეჟიმის დაცვა - კრიტიკული მნიშვნელობის</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><i class="fas fa-book-medical"></i> წყარო: BMJ Best Practice - HIV Infection (განახლებული: 2016)</p>
+    <p style="margin-top:0.5rem;">ეს საგანმანათლებლო მასალა შექმნილია სამედიცინო სტუდენტებისა და სპეციალისტებისთვის სწავლის პროცესის გასამარტივებლად.</p>
+    <p style="margin-top:1rem; font-size:0.8rem; opacity:0.6;">შექმნილია აივ ინფექციის საგანმანათლებლო რესურსის საფუძველზე | არ წარმოადგენს სამედიცინო რჩევას</p>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" title="გვერდის თავში დაბრუნება">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Progress bar and scroll top button
+    window.onscroll = function() {
+      let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+      
+      // Show/hide scroll to top button
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      if (winScroll > 500) {
+        scrollTopBtn.classList.add("show");
+      } else {
+        scrollTopBtn.classList.remove("show");
+      }
+      
+      // Active nav link
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (winScroll >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Accordion
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Flashcards
+    const flashcards = [
+      {
+        q: "რა არის აივ ვირუსი?",
+        a: "ადამიანის იმუნოდეფიციტის ვირუსი (HIV) არის რეტროვირუსი, რომელიც ანგრევს იმუნურ სისტემას, კერძოდ CD4 T-ლიმფოციტებს."
+      },
+      {
+        q: "როგორ ვრცელდება აივ ვირუსი?",
+        a: "სქესობრივი გზით (რექტალური, ვაგინალური, ორალური), სისხლის გზით (ინტრავენური ნარკოტიკები, ტრანსფუზია, პროფესიული ექსპოზიცია), და დედიდან შვილზე (ორსულობა, მშობიარობა, ლაქტაცია)."
+      },
+      {
+        q: "როგორ არ ვრცელდება აივ?",
+        a: "არ ვრცელდება ჩახუტებით, ხელის ჩამორთმევით, კოღოების ნაკვეთით, საერთო საჭმელით, ტუალეტით, ცრემლით ან ნერწოვანით."
+      },
+      {
+        q: "რა არის შიდსი (AIDS)?",
+        a: "შეძენილი იმუნური დეფიციტის სინდრომი (AIDS) არის აივ-ის ბოლო სტადია. განსაზღვრება CD4 &lt; 200 უჯრედი/მკლ ან შიდსის განმსაზღვრელი ოპორტუნისტული დაავადებით."
+      },
+      {
+        q: "რა არის ოქროს სტანდარტი აივ-ის დიაგნოსტიკისთვის?",
+        a: "IV თაობის კომბინირებული ტესტი, რომელიც ამოწმებს p24 ანტიგენს და აივ ანტისხეულებს ერთდროულად. ვირუსული დატვირთვა (HIV RNA) გამოიყენება მწვავე ინფექციის დროს."
+      },
+      {
+        q: "რა არის CD4 უჯრედები და როდის დგინდება შიდსი?",
+        a: "CD4 T-ლიმფოციტები არიან იმუნური სისტემის მთავარი უჯრედები. შიდსი დგინდება როდესაც CD4 უჯრედების რაოდენობა მიკროლიტრში 200-ზე ნაკლებია ან შიდსის განმსაზღვრელი დაავადებაა."
+      },
+      {
+        q: "რა არის ანტირეტროვირუსული თერაპია (ART)?",
+        a: "ART არის მედიკამენტების კომბინაცია, რომელიც აჩერებს ვირუსის რეპლიკაციას. მიზანია: ვირუსული დატვირთვის სუპრესია, იმუნიტეტის აღდგენა, ცხოვრების ხარისხის გაუმჯობესება და ტრანსმისიის შემცირება."
+      },
+      {
+        q: "როდელია ART-ის დაწყების რეკომენდაცია?",
+        a: "ყველა აივ-ით ინფიცირებულ პაციენტში, CD4 უჯრედების რაოდენობის მიუხედავად. START კვლევამ აჩვენა, რომ ადრეული მკურნალობა 53%-ით ამცირებს სერიოზული დაავადებების ან სიკვდილის რისკს."
+      },
+      {
+        q: "რა არის NRTI? მაგალითები?",
+        a: "ნუკლეოზიდური უკუ-ტრანსკრიპტაზას ინჰიბიტორები - აინჰიბირებენ უკუ-ტრანსკრიპტაზას ენზიმს. მაგალითები: აბაკავირი, ლამივუდინი, ტენოფოვირი, ემტრიციტაბინი, ზიდოვუდინი."
+      },
+      {
+        q: "რა არის INSTI? მაგალითები?",
+        a: "ინტეგრაზას ინჰიბიტორები - აბლოკირებენ ვირუსის დნმ-ის ინტეგრირებას მასპინძელი უჯრედის ბირთვში. მაგალითები: დოლუტეგრავირი, რალტეგრავირი, ელვიტეგრავირი."
+      },
+      {
+        q: "რა არის პირველი რიგის რეჟიმი?",
+        a: "2 NRTI (ტენოფოვირი/ემტრიციტაბინი ან აბაკავირი/ლამივუდინი) + მესამე აგენტი (პირველი არჩევანი: დოლუტეგრავირი ან სხვა INSTI)."
+      },
+      {
+        q: "რა არის PrEP?",
+        a: "პრექსპოზიციური პროფილაქტიკა - ტენოფოვირ/ემტრიციტაბინის ყოველდღიური მიღება აივ-უარყოფით, მაღალი რისკის პირებში. ამცირებს ტრანსმისიის რისკს 90%+ -ით."
+      },
+      {
+        q: "რა არის PEP?",
+        a: "ექსპოზიციის შემდგომი პროფილაქტიკა - 3 ანტირეტროვირუსული მედიკამენტის მიღება 72 საათის განმავლობაში ექსპოზიციის შემდეგ, 4 კვირის განმავლობაში."
+      },
+      {
+        q: "რას ნიშნავს U=U?",
+        a: "Undetectable = Untransmittable (არაგამოვლენადი = არაგადამდები). თუ ვირუსული დატვირთვა ლაბორატორიულად არ გამოვლინდება 6 თვეზე მეტი ხნის განმავლობაში, პაციენტი არ გადასცემს ვირუსს სქესობრივი კავშირისას."
+      },
+      {
+        q: "რა არის პნევმოცისტური პნევმონიის პროფილაქტიკა?",
+        a: "ტრიმეთოფრიმ/სულფამეთოქსაზოლი (160/800 მგ დღეში). CD4 &lt; 200 უჯრედი/მკლ ან III/IV კლინიკური სტადიის პაციენტებში."
+      }
+    ];
+
+    let currentCard = 0;
+
+    function updateCard() {
+      const card = document.getElementById('flashcard');
+      card.classList.remove('flipped');
+      setTimeout(() => {
+        document.getElementById('fc-question').textContent = flashcards[currentCard].q;
+        document.getElementById('fc-answer').textContent = flashcards[currentCard].a;
+        document.getElementById('fc-counter').textContent = (currentCard + 1) + ' / ' + flashcards.length;
+      }, 300);
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      currentCard = (currentCard + 1) % flashcards.length;
+      updateCard();
+    }
+
+    function prevCard() {
+      currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+      updateCard();
+    }
+
+    // Keyboard support for flashcards
+    document.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const flashcardsSection = document.getElementById('flashcards');
+      const rect = flashcardsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (e.key === 'ArrowRight') nextCard();
+        if (e.key === 'ArrowLeft') prevCard();
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipCard();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
